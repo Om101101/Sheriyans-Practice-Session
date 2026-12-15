@@ -1,48 +1,67 @@
+
+/* ==============================
+   UNIVERSAL CSS
+============================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html,
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
 }
 
 main {
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
     background-color: #c0e7f783;
     padding: 0 30px;
 }
 
+
+/* ==============================
+   SECTION ONE
+============================== */
+
 #section-one {
     width: 100%;
-    height: 100%;
-    font-family: Arial, Helvetica, sans-serif;
-
+    min-height: 100vh;
 }
+
+
+/* ==============================
+   NAVBAR
+============================== */
 
 nav {
     width: 100%;
-    /* padding: 15px 30px; */
+    min-height: 70px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 60px;
+    gap: 20px;
+    position: relative;
+    z-index: 100;
 }
 
 nav .header {
     display: flex;
     align-items: center;
     gap: 10px;
-
+    flex-shrink: 0;
 }
 
 .header i {
     font-size: 25px;
-
 }
 
 .header h1 {
@@ -51,56 +70,119 @@ nav .header {
 
 .links {
     display: flex;
-    gap: 10px;
-    width: 60%;
+    gap: 18px;
     justify-content: center;
+    align-items: center;
 }
 
 .links a {
     text-decoration: none;
     color: black;
     font-size: 15px;
-    font-family: sans-serif;
     font-weight: 500;
-
+    position: relative;
+    transition: color 0.3s ease;
 }
+
+.links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: black;
+    bottom: -5px;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+.links a:hover::after {
+    width: 100%;
+}
+
+.links a:hover {
+    color: #555;
+}
+
+.links a i {
+    vertical-align: middle;
+}
+
+
+/* NAV BUTTONS */
 
 .btn {
     display: flex;
     gap: 10px;
-
+    align-items: center;
 }
 
 .btn button {
     padding: 10px 25px;
     border: none;
     border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-.btn button:nth-child(2) {
+.nav-btn button:nth-child(1) {
+    background-color: #dadada;
+}
+
+.nav-btn button:nth-child(1):hover {
+    background-color: #bcbcbc;
+    transform: translateY(-3px);
+}
+
+.nav-btn button:nth-child(2) {
     background-color: #000;
     color: white;
 }
 
-.hero-div {
+.nav-btn button:nth-child(2):hover {
+    background-color: #444;
+    transform: translateY(-3px);
+}
 
-    height: calc(100% - 70px);
+
+/* MOBILE MENU */
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero-div {
+    width: 100%;
+    min-height: calc(100vh - 70px);
     border-radius: 20px;
     display: flex;
-    /* overflow: hidden; */
-    padding: 15px 30px;
-
-
+    align-items: center;
+    gap: 30px;
+    padding: 20px 30px;
 }
+
+
+/* LEFT CONTENT */
 
 .hero-div .left {
     width: 50%;
-    height: 100%;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
-
+    gap: 25px;
 }
+
+
+/* RATING */
 
 .left .rating {
     padding: 10px 30px;
@@ -110,7 +192,6 @@ nav .header {
     border-radius: 50px;
     gap: 10px;
     align-items: center;
-
 }
 
 .rating i {
@@ -126,61 +207,103 @@ nav .header {
     opacity: 0.4;
 }
 
-.left h1 {
-    font-size: 100px;
-    line-height: 90px;
 
+/* HEADING */
+
+.left > h1 {
+    font-size: clamp(45px, 7vw, 100px);
+    line-height: 0.95;
     font-weight: 600;
 }
 
+
+/* PARAGRAPH */
+
 .left p {
     font-size: 15px;
+    line-height: 1.7;
     opacity: 0.8;
     width: 95%;
-
 }
 
 
+/* HERO BUTTONS */
 
-.left .btn button {
-    padding: 15px 40px;
+.hero-btn button {
+    padding: 15px 30px;
     border-radius: 50px;
-    font-size: 20px;
+    font-size: 18px;
     font-family: Arial, Helvetica, sans-serif;
-
 }
 
-.btn button:nth-child(1) {
+.hero-btn button:nth-child(1) {
     background-color: #dadada;
 }
 
-.btn #arrow-left {
-    width: 50px;
-    height: 60px;
-    background-color: white;
-    border-radius: 50%;
-    color: #000;
+.hero-btn button:nth-child(1):hover {
+    background-color: #bcbcbc;
+    transform: translateY(-3px);
 }
 
+.hero-btn button:nth-child(2) {
+    background-color: #000;
+    color: white;
+}
+
+.hero-btn button:nth-child(2):hover {
+    background-color: #444;
+    transform: translateY(-3px);
+}
+
+#arrow-left {
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+.hero-btn button:hover #arrow-left {
+    transform: translateX(5px);
+}
+
+
+/* TRUSTED LOGOS */
+
+.trusted h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
 
 .logos {
     display: flex;
-    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
 }
 
 .left .logos img {
-    height: 60px;
+    height: 45px;
+    max-width: 100px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
 }
+
+.left .logos img:hover {
+    transform: scale(1.08);
+}
+
+
+/* ==============================
+   HERO IMAGE
+============================== */
 
 .hero-div .right {
     width: 50%;
-    height: 100%;
+    min-width: 0;
 }
 
 .right .imagediv {
     width: 100%;
-    height: 100%;
-    border-radius: 10%;
+    height: clamp(350px, 75vh, 650px);
+    border-radius: 25px;
     overflow: hidden;
 }
 
@@ -188,47 +311,429 @@ nav .header {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.6s ease;
 }
+
+.right .imagediv:hover img {
+    transform: scale(1.04);
+}
+
+
+/* ==============================
+   SECTION TWO
+============================== */
 
 #section-two {
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
     background-color: lavender;
     font-family: Arial, Helvetica, sans-serif;
-    padding: 20px 30px;
+    padding: 30px;
 }
 
 .marquee-div {
     width: 100%;
-    height: 50%;
-    background-color: aliceblue;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
 }
 
+
+/* CARD */
+
 .card {
-    width: 25%;
-    height: 300px;
+    width: 100%;
+    min-width: 0;
+    min-height: 300px;
     background-color: rgba(159, 165, 163, 0.1);
     border-radius: 10px;
     padding: 5px 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* CARD IMAGE */
 
 .card .marquee-img-div {
     width: 100%;
-    height: 90%;
+    height: 250px;
     border-radius: 10px;
     background-image: url("img/card1.jpg");
     background-size: cover;
     background-position: center;
+    display: flex;
+    justify-content: end;
+    padding: 10px 20px;
+    overflow: hidden;
+    position: relative;
 }
+
+.marquee-img-div i {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: white;
+    color: #000;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .marquee-img-div i {
+    transform: rotate(20deg);
+}
+
+
+/* CARD TEXT */
 
 .card .marquee-text {
     display: flex;
     margin-top: 15px;
     justify-content: space-between;
+    align-items: center;
+    gap: 10px;
 }
 
 .marquee-text h4 {
     font-size: 15px;
     text-transform: uppercase;
     font-weight: 600;
+}
+
+.marquee-text p {
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 500;
+    opacity: 0.5;
+    margin-top: 5px;
+}
+
+
+/* THIRD CARD */
+
+.card-three {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px 20px;
+}
+
+.marquee-text-3 h5 {
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.marquee-text-3 h2 {
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.3;
+}
+
+.explore-more {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.explore-more:hover {
+    color: #666;
+}
+
+.explore-more i {
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.explore-more:hover i {
+    transform: translateY(4px);
+}
+
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.left {
+    animation: fadeIn 0.8s ease both;
+}
+
+.right {
+    animation: fadeIn 1s ease both;
+}
+
+.card {
+    animation: fadeIn 0.7s ease both;
+}
+
+
+/* ==============================
+   TABLET RESPONSIVE
+============================== */
+
+@media (max-width: 1024px) {
+
+    main {
+        padding: 0 20px;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    .links {
+        gap: 12px;
+    }
+
+    .links a {
+        font-size: 13px;
+    }
+
+    .nav-btn button {
+        padding: 9px 16px;
+    }
+
+    .hero-div {
+        padding: 20px 10px;
+        gap: 20px;
+    }
+
+    .left > h1 {
+        font-size: clamp(45px, 6vw, 65px);
+    }
+
+    .left p {
+        font-size: 13px;
+    }
+
+    .hero-btn button {
+        font-size: 15px;
+        padding: 13px 20px;
+    }
+
+    .marquee-div {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+
+    main {
+        padding: 0 15px;
+    }
+
+    nav {
+        min-height: 65px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .links {
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .links.active {
+        display: flex;
+    }
+
+    .hero-div {
+        min-height: auto;
+        flex-direction: column;
+        padding: 30px 5px;
+        gap: 35px;
+    }
+
+    .hero-div .left,
+    .hero-div .right {
+        width: 100%;
+    }
+
+    .hero-div .left {
+        gap: 25px;
+    }
+
+    .left > h1 {
+        font-size: clamp(48px, 10vw, 70px);
+    }
+
+    .left p {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    .right .imagediv {
+        height: 450px;
+    }
+
+    .left .logos img {
+        height: 35px;
+    }
+
+    #section-two {
+        padding: 25px 15px;
+        min-height: auto;
+    }
+
+    .card .marquee-img-div {
+        height: 220px;
+    }
+
+}
+
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+
+@media (max-width: 480px) {
+
+    main {
+        padding: 0 12px;
+    }
+
+    .hero-div {
+        padding: 25px 0;
+    }
+
+    .left > h1 {
+        font-size: 48px;
+        line-height: 1;
+    }
+
+    .left .rating {
+        padding: 9px 18px;
+    }
+
+    .hero-btn {
+        flex-wrap: wrap;
+    }
+
+    .hero-btn button {
+        padding: 13px 20px;
+        font-size: 14px;
+    }
+
+    .logos {
+        gap: 20px;
+    }
+
+    .left .logos img {
+        height: 28px;
+        max-width: 75px;
+    }
+
+    .right .imagediv {
+        height: 350px;
+        border-radius: 15px;
+    }
+
+    #section-two {
+        padding: 20px 10px;
+    }
+
+    .marquee-div {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        min-height: 280px;
+    }
+
+    .card .marquee-img-div {
+        height: 250px;
+    }
+
+    .card-three {
+        min-height: 220px;
+    }
+
+}
+
+
+/* ==============================
+   EXTRA SMALL DEVICES
+============================== */
+
+@media (max-width: 350px) {
+
+    main {
+        padding: 0 10px;
+    }
+
+    .left > h1 {
+        font-size: 40px;
+    }
+
+    .hero-btn button {
+        padding: 12px 15px;
+        font-size: 12px;
+    }
+
+    .card .marquee-img-div {
+        height: 210px;
+    }
+
+}
+
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
 }
