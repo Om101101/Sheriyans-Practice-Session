@@ -87,15 +87,18 @@ nav .header {
     height: calc(100% - 70px);
     border-radius: 20px;
     display: flex;
-    overflow: hidden;
-    padding:15px 30px ;
-   
+    /* overflow: hidden; */
+    padding: 15px 30px;
+
 
 }
 
 .hero-div .left {
     width: 50%;
     height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
 
 }
 
@@ -107,38 +110,64 @@ nav .header {
     border-radius: 50px;
     gap: 10px;
     align-items: center;
+
 }
-.rating i{
+
+.rating i {
     font-size: 25px;
 }
-.rating-text h3{
-font-size: 14px;
+
+.rating-text h3 {
+    font-size: 14px;
 }
-.rating-text span{
+
+.rating-text span {
     font-size: 12px;
     opacity: 0.4;
 }
-.left h1{
+
+.left h1 {
     font-size: 100px;
     line-height: 90px;
-    margin-top: 40px;
+
+    font-weight: 600;
 }
-.left p{
+
+.left p {
     font-size: 15px;
     opacity: 0.8;
     width: 95%;
-    margin-top: 30px;
+
 }
-.left .btn{
-    margin-top: 20px;
+
+
+
+.left .btn button {
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+
 }
-.left .btn button{
-    padding: 20px 40px;
-    border-radius:50px ;
-}
-.btn button:nth-child(1){
+
+.btn button:nth-child(1) {
     background-color: #dadada;
 }
+
+.btn #arrow-left {
+    width: 50px;
+    height: 60px;
+    background-color: white;
+    border-radius: 50%;
+    color: #000;
+}
+
+
+.logos {
+    display: flex;
+    gap: 40px;
+}
+
 .left .logos img {
     height: 60px;
 }
@@ -146,4 +175,60 @@ font-size: 14px;
 .hero-div .right {
     width: 50%;
     height: 100%;
+}
+
+.right .imagediv {
+    width: 100%;
+    height: 100%;
+    border-radius: 10%;
+    overflow: hidden;
+}
+
+.right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#section-two {
+    width: 100%;
+    height: 100%;
+    background-color: lavender;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 20px 30px;
+}
+
+.marquee-div {
+    width: 100%;
+    height: 50%;
+    background-color: aliceblue;
+}
+
+.card {
+    width: 25%;
+    height: 300px;
+    background-color: rgba(159, 165, 163, 0.1);
+    border-radius: 10px;
+    padding: 5px 10px;
+}
+
+.card .marquee-img-div {
+    width: 100%;
+    height: 90%;
+    border-radius: 10px;
+    background-image: url("img/card1.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.card .marquee-text {
+    display: flex;
+    margin-top: 15px;
+    justify-content: space-between;
+}
+
+.marquee-text h4 {
+    font-size: 15px;
+    text-transform: uppercase;
+    font-weight: 600;
 }
