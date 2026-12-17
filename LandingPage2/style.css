@@ -20,18 +20,19 @@ main {
     background-color: rgb(162, 191, 201);
     display: grid;
     grid-template-columns: 33% 33% 33%;
-    grid-template-rows: 10% 45% 40%;
-    gap: 10px;
+    grid-template-rows: 10% 50% 40%;
+   grid-template-areas: "header header header header"
+   "hero hero hero hero";
 }
 header{
     background-color: lightcoral;
-    grid-column-start: 1;
-    grid-column-end:4 ;
+    grid-area: header;
+   
 }
 .hero{
     background-color: aquamarine;
-    grid-column-start: 1;
-    grid-column-end: 4;
+    grid-area: hero;
+    
 }
 .bottom-left{
     background-color: bisque;
