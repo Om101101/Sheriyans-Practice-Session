@@ -19,27 +19,41 @@ main {
     width: 100%;
     background-color: rgb(162, 191, 201);
     display: grid;
-    grid-template-columns: 33% 33% 33%;
-    grid-template-rows: 10% 50% 40%;
-   grid-template-areas: "header header header header"
-   "hero hero hero hero";
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 5fr 4fr;
+   grid-template-areas: "header header header "
+   "hero hero hero  "
+   "bottom-left bottom-center bottom-right";
+   gap: 10px;
+   padding: 10px;
 }
 header{
     background-color: lightcoral;
     grid-area: header;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
    
 }
 .hero{
     background-color: aquamarine;
     grid-area: hero;
+      border-radius: 10px;
     
 }
 .bottom-left{
     background-color: bisque;
+    grid-area: bottom-left;
+      border-radius: 10px;
 }
 .bottom-center{
     background-color: tomato;
+    grid-area: bottom-center;
+      border-radius: 10px;
 }
 .bottom-right{
     background-color: violet;
+    grid-area: bottom-right;
+      border-radius: 10px;
 }
