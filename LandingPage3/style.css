@@ -1,5 +1,7 @@
+
 /* ==============================
-   UNIVERSAL CSS
+   UNIVERSAL CSS / RESET
+   Default margin and padding remove karna
 ============================== */
 
 * {
@@ -8,6 +10,7 @@
     box-sizing: border-box;
 }
 
+/* HTML and Body Basic Styling */
 html,
 body {
     width: 100%;
@@ -15,91 +18,122 @@ body {
     background-color: #FEE3C6;
 }
 
+/* Main Website Container */
 main {
     width: 100%;
     height: 100%;
-    
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     color: #B80906;
     border: 3px solid #6e0503;
-
 }
+
+
+/* ==============================
+   SECTION 1 : HERO SECTION
+   Main Grid Layout
+============================== */
 
 .section-1 {
     width: 100%;
     height: 100%;
+
+    /* Two Column Grid Layout */
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 0.9fr 9fr;
-    grid-template-areas: "header header"
-        "hero-left hero-right";
-    border: 3px solid #6e0503;
 
+    /* Grid Areas Define */
+    grid-template-areas:
+        "header header"
+        "hero-left hero-right";
+
+    border: 3px solid #6e0503;
 }
 
-header {
 
+/* ==============================
+   HEADER / NAVIGATION BAR
+============================== */
+
+header {
     grid-area: header;
     border-bottom: 3px solid #6e0503;
+
+    /* Header Content Alignment */
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     padding: 5px 30px;
 }
 
+/* Website Logo / Brand Name */
 header h1 {
     font-size: 30px;
     font-weight: 900;
     letter-spacing: -2px;
 }
 
+/* Navigation Links Container */
 header .link {
     display: flex;
     gap: 20px;
 }
 
+/* Navigation Links Styling */
 header a {
     text-decoration: none;
     color: #B80906;
     font-size: 16px;
     text-transform: uppercase;
     font-weight: 600;
-
 }
 
+/* Search Bar Container */
 header .search {
     display: flex;
     align-items: center;
     gap: 10px;
-
 }
 
+/* Search Text Styling */
 header .search h3 {
     font-size: 16px;
     text-transform: uppercase;
     font-weight: 600;
 }
 
+
+/* ==============================
+   HERO LEFT SECTION
+   Text and Content Area
+============================== */
+
 .hero-left {
     grid-area: hero-left;
+
+    /* Vertical Flex Layout */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 30px;
 
+    padding: 30px;
 }
 
+/* Hero Text Content Container */
 .top {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
+/* Category and Date Buttons Container */
 .top .btn {
     display: flex;
     gap: 10px;
 }
 
+/* Category and Date Button Styling */
 .btn button {
     padding: 5px 15px;
     background-color: transparent;
@@ -109,9 +143,9 @@ header .search h3 {
     border-radius: 20px;
     font-size: 12px;
     font-weight: 400;
-
 }
 
+/* Main Hero Heading */
 .top h1 {
     font-size: 50px;
     text-transform: uppercase;
@@ -120,13 +154,14 @@ header .search h3 {
     letter-spacing: -1px;
 }
 
+/* Hero Description Paragraph */
 .top p {
     font-size: 14px;
     width: 50%;
     font-weight: 400;
-
 }
 
+/* Read More Button */
 .top .read-more {
     padding: 10px 90px;
     width: fit-content;
@@ -140,28 +175,42 @@ header .search h3 {
     margin-top: 10px;
 }
 
+
+/* ==============================
+   HERO BOTTOM ICONS
+   Previous and Next Buttons
+============================== */
+
 .bottom-icons {
     display: flex;
     gap: 10px;
 }
 
+/* Arrow Icons Styling */
 .bottom-icons i {
     width: 50px;
     height: 50px;
     border: 1px solid #B80906;
     border-radius: 50px;
+
+    /* Center Icons */
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.hero-right {
 
+/* ==============================
+   HERO RIGHT SECTION
+   Main Image Area
+============================== */
+
+.hero-right {
     grid-area: hero-right;
     padding: 30px;
-
 }
 
+/* Hero Image Styling */
 .hero-right .img {
     background-image: url(img/pg3-1.jpg);
     height: 100%;
@@ -169,68 +218,108 @@ header .search h3 {
     background-size: cover;
     background-position: center;
     border-radius: 20px;
-
 }
+
+
+/* ==============================
+   SECTION 2 : MAGAZINE SECTION
+   Grid Layout for Content Cards
+============================== */
 
 .section-2 {
     width: 100%;
     height: 100%;
+
+    /* Section Borders */
     border-left: 4px solid #6e0503;
     border-right: 4px solid #6e0503;
     border-bottom: 4px solid #6e0503;
+
+    /* Four Column Grid Layout */
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
+
+    /* Four Row Grid Layout */
     grid-template-rows: 1fr 2fr 1fr 1fr;
-    grid-template-areas: "heading heading heading heading "
-        "section-2-top-left  section-2-top-left section-2-top-center section-2-top-right"
-        "section-2-bottom-left  section-2-bottom-center section-2-bottom-center section-2-bottom-right"
+
+    /* Grid Area Placement */
+    grid-template-areas:
+        "heading heading heading heading"
+        "section-2-top-left section-2-top-left section-2-top-center section-2-top-right"
+        "section-2-bottom-left section-2-bottom-center section-2-bottom-center section-2-bottom-right"
         "see-more see-more see-more see-more";
+
     gap: 10px;
     padding: 5px;
 }
+
+
+/* ==============================
+   SECTION 2 : HEADING
+============================== */
 
 .heading {
     background-color: rgb(239, 239, 111);
     grid-area: heading;
     border-radius: 10px;
-
 }
 
+
+/* ==============================
+   SECTION 2 : TOP ROW CARDS
+============================== */
+
+/* Top Left Card */
 .section-2-top-left {
     background-color: aqua;
     grid-area: section-2-top-left;
     border-radius: 10px;
 }
 
+/* Top Center Card */
 .section-2-top-center {
     background-color: palevioletred;
     grid-area: section-2-top-center;
     border-radius: 10px;
 }
 
+/* Top Right Card */
 .section-2-top-right {
     background-color: lightgreen;
     grid-area: section-2-top-right;
     border-radius: 10px;
 }
 
+
+/* ==============================
+   SECTION 2 : BOTTOM ROW CARDS
+============================== */
+
+/* Bottom Left Card */
 .section-2-bottom-left {
     background-color: blueviolet;
     grid-area: section-2-bottom-left;
     border-radius: 10px;
 }
 
+/* Bottom Center Card */
 .section-2-bottom-center {
     background-color: lightgray;
     grid-area: section-2-bottom-center;
     border-radius: 10px;
 }
 
+/* Bottom Right Card */
 .section-2-bottom-right {
     background-color: gold;
     grid-area: section-2-bottom-right;
     border-radius: 10px;
 }
+
+
+/* ==============================
+   SECTION 2 : SEE MORE BUTTON
+============================== */
 
 .see-more {
     background-color: lavender;
@@ -239,56 +328,88 @@ header .search h3 {
 }
 
 
+/* ==============================
+   SECTION 3 : MUSIC TRACK SECTION
+   Two Column Grid Layout
+============================== */
+
 .section-3 {
     width: 100%;
     height: 100%;
+
+    /* Section Borders */
     border-left: 4px solid #6e0503;
     border-right: 4px solid #6e0503;
     border-bottom: 4px solid #6e0503;
+
+    /* Grid Layout */
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr;
-    grid-template-areas: "section-3-top-left section-3-heading"
-        "section-3-top-left  track1"
-        "section-3-top-left  track2"
-        "section-3-top-left  track3"
-        "section-3-top-left  track4"
-        "section-3-top-left  track5"
-    ;
+
+    /* Grid Area Placement */
+    grid-template-areas:
+        "section-3-top-left section-3-heading"
+        "section-3-top-left track1"
+        "section-3-top-left track2"
+        "section-3-top-left track3"
+        "section-3-top-left track4"
+        "section-3-top-left track5";
+
     gap: 3px;
 }
+
+
+/* ==============================
+   SECTION 3 : HEADING
+============================== */
 
 .section-3-heading {
     background-color: cadetblue;
     grid-column: section-3-heading;
 }
 
+
+/* ==============================
+   SECTION 3 : LEFT CONTENT AREA
+============================== */
+
 .section-3-top-left {
     background-color: antiquewhite;
     grid-area: section-3-top-left;
-    border-right:4px solid #6e0503;
+    border-right: 4px solid #6e0503;
 }
 
+
+/* ==============================
+   SECTION 3 : MUSIC TRACKS
+============================== */
+
+/* Music Track 1 */
 .track1 {
     background-color: aquamarine;
     grid-area: track1;
 }
 
+/* Music Track 2 */
 .track2 {
     background-color: palevioletred;
     grid-area: track2;
 }
 
+/* Music Track 3 */
 .track3 {
     background-color: orange;
     grid-area: track3;
 }
 
+/* Music Track 4 */
 .track4 {
     background-color: violet;
     grid-area: track4;
 }
 
+/* Music Track 5 */
 .track5 {
     background-color: green;
     grid-area: track5;
