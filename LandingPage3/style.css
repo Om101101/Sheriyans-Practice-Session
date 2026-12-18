@@ -1,7 +1,6 @@
 
 /* ==============================
-   UNIVERSAL CSS / RESET
-   Default margin and padding remove karna
+   UNIVERSAL CSS
 ============================== */
 
 * {
@@ -10,19 +9,22 @@
     box-sizing: border-box;
 }
 
-/* HTML and Body Basic Styling */
 html,
 body {
     width: 100%;
-    height: 100%;
+    min-height: 100%;
     background-color: #FEE3C6;
 }
 
-/* Main Website Container */
+body {
+    overflow-x: hidden;
+}
+
 main {
     width: 100%;
-    height: 100%;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    min-height: 100%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+        Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     color: #B80906;
     border: 3px solid #6e0503;
 }
@@ -30,19 +32,16 @@ main {
 
 /* ==============================
    SECTION 1 : HERO SECTION
-   Main Grid Layout
 ============================== */
 
 .section-1 {
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
 
-    /* Two Column Grid Layout */
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 0.9fr 9fr;
 
-    /* Grid Areas Define */
     grid-template-areas:
         "header header"
         "hero-left hero-right";
@@ -52,35 +51,32 @@ main {
 
 
 /* ==============================
-   HEADER / NAVIGATION BAR
+   HEADER / NAVIGATION
 ============================== */
 
 header {
     grid-area: header;
     border-bottom: 3px solid #6e0503;
 
-    /* Header Content Alignment */
     display: flex;
     align-items: center;
     justify-content: space-between;
 
     padding: 5px 30px;
+    gap: 20px;
 }
 
-/* Website Logo / Brand Name */
 header h1 {
     font-size: 30px;
     font-weight: 900;
     letter-spacing: -2px;
 }
 
-/* Navigation Links Container */
 header .link {
     display: flex;
     gap: 20px;
 }
 
-/* Navigation Links Styling */
 header a {
     text-decoration: none;
     color: #B80906;
@@ -89,14 +85,12 @@ header a {
     font-weight: 600;
 }
 
-/* Search Bar Container */
 header .search {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-/* Search Text Styling */
 header .search h3 {
     font-size: 16px;
     text-transform: uppercase;
@@ -106,13 +100,11 @@ header .search h3 {
 
 /* ==============================
    HERO LEFT SECTION
-   Text and Content Area
 ============================== */
 
 .hero-left {
     grid-area: hero-left;
 
-    /* Vertical Flex Layout */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -120,20 +112,17 @@ header .search h3 {
     padding: 30px;
 }
 
-/* Hero Text Content Container */
 .top {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-/* Category and Date Buttons Container */
 .top .btn {
     display: flex;
     gap: 10px;
 }
 
-/* Category and Date Button Styling */
 .btn button {
     padding: 5px 15px;
     background-color: transparent;
@@ -145,23 +134,20 @@ header .search h3 {
     font-weight: 400;
 }
 
-/* Main Hero Heading */
 .top h1 {
-    font-size: 50px;
+    font-size: clamp(32px, 3.5vw, 50px);
     text-transform: uppercase;
-    line-height: 48px;
+    line-height: 1;
     font-weight: 900;
     letter-spacing: -1px;
 }
 
-/* Hero Description Paragraph */
 .top p {
     font-size: 14px;
-    width: 50%;
+    width: 70%;
     font-weight: 400;
 }
 
-/* Read More Button */
 .top .read-more {
     padding: 10px 90px;
     width: fit-content;
@@ -173,12 +159,12 @@ header .search h3 {
     font-size: 20px;
     font-weight: 600;
     margin-top: 10px;
+    cursor: pointer;
 }
 
 
 /* ==============================
    HERO BOTTOM ICONS
-   Previous and Next Buttons
 ============================== */
 
 .bottom-icons {
@@ -186,14 +172,12 @@ header .search h3 {
     gap: 10px;
 }
 
-/* Arrow Icons Styling */
 .bottom-icons i {
     width: 50px;
     height: 50px;
     border: 1px solid #B80906;
     border-radius: 50px;
 
-    /* Center Icons */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -201,19 +185,19 @@ header .search h3 {
 
 
 /* ==============================
-   HERO RIGHT SECTION
-   Main Image Area
+   HERO RIGHT IMAGE
 ============================== */
 
 .hero-right {
     grid-area: hero-right;
     padding: 30px;
+    min-width: 0;
 }
 
-/* Hero Image Styling */
 .hero-right .img {
-    background-image: url(img/pg3-1.jpg);
+    background-image: url("img/pg3-1.jpg");
     height: 100%;
+    min-height: 450px;
     width: 100%;
     background-size: cover;
     background-position: center;
@@ -223,26 +207,21 @@ header .search h3 {
 
 /* ==============================
    SECTION 2 : MAGAZINE SECTION
-   Grid Layout for Content Cards
 ============================== */
 
 .section-2 {
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
 
-    /* Section Borders */
     border-left: 4px solid #6e0503;
     border-right: 4px solid #6e0503;
     border-bottom: 4px solid #6e0503;
 
-    /* Four Column Grid Layout */
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
 
-    /* Four Row Grid Layout */
+    grid-template-columns: 1fr 1fr 1fr 1fr;
     grid-template-rows: 1fr 2fr 1fr 1fr;
 
-    /* Grid Area Placement */
     grid-template-areas:
         "heading heading heading heading"
         "section-2-top-left section-2-top-left section-2-top-center section-2-top-right"
@@ -254,100 +233,138 @@ header .search h3 {
 }
 
 
-/* ==============================
-   SECTION 2 : HEADING
-============================== */
+/* SECTION 2 COMMON IMAGE SETTINGS */
+
+.section-2 > div {
+    border-radius: 10px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-width: 0;
+}
+
+
+/* HEADING */
 
 .heading {
     background-color: rgb(239, 239, 111);
+
+    background-image:
+        linear-gradient(rgba(239, 239, 111, 0.25), rgba(239, 239, 111, 0.25)),
+        url("https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1200");
+
     grid-area: heading;
-    border-radius: 10px;
 }
 
 
-/* ==============================
-   SECTION 2 : TOP ROW CARDS
-============================== */
+/* TOP LEFT */
 
-/* Top Left Card */
 .section-2-top-left {
     background-color: aqua;
+
+    background-image:
+        linear-gradient(rgba(0, 255, 255, 0.2), rgba(0, 255, 255, 0.2)),
+        url("https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1200");
+
     grid-area: section-2-top-left;
-    border-radius: 10px;
 }
 
-/* Top Center Card */
+
+/* TOP CENTER */
+
 .section-2-top-center {
     background-color: palevioletred;
+
+    background-image:
+        linear-gradient(rgba(219, 112, 147, 0.2), rgba(219, 112, 147, 0.2)),
+        url("https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=1200");
+
     grid-area: section-2-top-center;
-    border-radius: 10px;
 }
 
-/* Top Right Card */
+
+/* TOP RIGHT */
+
 .section-2-top-right {
     background-color: lightgreen;
+
+    background-image:
+        linear-gradient(rgba(144, 238, 144, 0.2), rgba(144, 238, 144, 0.2)),
+        url("https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200");
+
     grid-area: section-2-top-right;
-    border-radius: 10px;
 }
 
 
-/* ==============================
-   SECTION 2 : BOTTOM ROW CARDS
-============================== */
+/* BOTTOM LEFT */
 
-/* Bottom Left Card */
 .section-2-bottom-left {
     background-color: blueviolet;
+
+    background-image:
+        linear-gradient(rgba(138, 43, 226, 0.2), rgba(138, 43, 226, 0.2)),
+        url("https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=1200");
+
     grid-area: section-2-bottom-left;
-    border-radius: 10px;
 }
 
-/* Bottom Center Card */
+
+/* BOTTOM CENTER */
+
 .section-2-bottom-center {
     background-color: lightgray;
+
+    background-image:
+        linear-gradient(rgba(211, 211, 211, 0.2), rgba(211, 211, 211, 0.2)),
+        url("https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=1200");
+
     grid-area: section-2-bottom-center;
-    border-radius: 10px;
 }
 
-/* Bottom Right Card */
+
+/* BOTTOM RIGHT */
+
 .section-2-bottom-right {
     background-color: gold;
+
+    background-image:
+        linear-gradient(rgba(255, 215, 0, 0.2), rgba(255, 215, 0, 0.2)),
+        url("https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1200");
+
     grid-area: section-2-bottom-right;
-    border-radius: 10px;
 }
 
 
-/* ==============================
-   SECTION 2 : SEE MORE BUTTON
-============================== */
+/* SEE MORE */
 
 .see-more {
     background-color: lavender;
+
+    background-image:
+        linear-gradient(rgba(230, 230, 250, 0.25), rgba(230, 230, 250, 0.25)),
+        url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1200");
+
     grid-area: see-more;
-    border-radius: 10px;
 }
 
 
 /* ==============================
    SECTION 3 : MUSIC TRACK SECTION
-   Two Column Grid Layout
 ============================== */
 
 .section-3 {
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
 
-    /* Section Borders */
     border-left: 4px solid #6e0503;
     border-right: 4px solid #6e0503;
     border-bottom: 4px solid #6e0503;
 
-    /* Grid Layout */
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr;
 
-    /* Grid Area Placement */
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(6, 1fr);
+
     grid-template-areas:
         "section-3-top-left section-3-heading"
         "section-3-top-left track1"
@@ -360,57 +377,311 @@ header .search h3 {
 }
 
 
-/* ==============================
-   SECTION 3 : HEADING
-============================== */
+/* SECTION 3 COMMON IMAGE SETTINGS */
 
-.section-3-heading {
-    background-color: cadetblue;
-    grid-column: section-3-heading;
+.section-3 > div {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-width: 0;
 }
 
 
-/* ==============================
-   SECTION 3 : LEFT CONTENT AREA
-============================== */
+/* SECTION 3 HEADING */
+
+.section-3-heading {
+    background-color: cadetblue;
+
+    background-image:
+        linear-gradient(rgba(95, 158, 160, 0.2), rgba(95, 158, 160, 0.2)),
+        url("https://images.unsplash.com/photo-1506157786151-b8491531f063?w=1200");
+
+    grid-area: section-3-heading;
+}
+
+
+/* LEFT MAIN IMAGE */
 
 .section-3-top-left {
     background-color: antiquewhite;
+
+    background-image:
+        linear-gradient(rgba(250, 235, 215, 0.15), rgba(250, 235, 215, 0.15)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200");
+
     grid-area: section-3-top-left;
     border-right: 4px solid #6e0503;
 }
 
 
-/* ==============================
-   SECTION 3 : MUSIC TRACKS
-============================== */
+/* TRACK 1 */
 
-/* Music Track 1 */
 .track1 {
     background-color: aquamarine;
+
+    background-image:
+        linear-gradient(rgba(127, 255, 212, 0.2), rgba(127, 255, 212, 0.2)),
+        url("https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=1200");
+
     grid-area: track1;
 }
 
-/* Music Track 2 */
+
+/* TRACK 2 */
+
 .track2 {
     background-color: palevioletred;
+
+    background-image:
+        linear-gradient(rgba(219, 112, 147, 0.2), rgba(219, 112, 147, 0.2)),
+        url("https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=1200");
+
     grid-area: track2;
 }
 
-/* Music Track 3 */
+
+/* TRACK 3 */
+
 .track3 {
     background-color: orange;
+
+    background-image:
+        linear-gradient(rgba(255, 165, 0, 0.2), rgba(255, 165, 0, 0.2)),
+        url("https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=1200");
+
     grid-area: track3;
 }
 
-/* Music Track 4 */
+
+/* TRACK 4 */
+
 .track4 {
     background-color: violet;
+
+    background-image:
+        linear-gradient(rgba(238, 130, 238, 0.2), rgba(238, 130, 238, 0.2)),
+        url("https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=1200");
+
     grid-area: track4;
 }
 
-/* Music Track 5 */
+
+/* TRACK 5 */
+
 .track5 {
     background-color: green;
+
+    background-image:
+        linear-gradient(rgba(0, 128, 0, 0.2), rgba(0, 128, 0, 0.2)),
+        url("https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1200");
+
     grid-area: track5;
+}
+
+
+/* ==============================
+   RESPONSIVE : TABLET
+============================== */
+
+@media (max-width: 1024px) {
+
+    .section-1 {
+        min-height: 85vh;
+    }
+
+    .hero-left {
+        padding: 20px;
+    }
+
+    .hero-right {
+        padding: 20px;
+    }
+
+    .top p {
+        width: 90%;
+    }
+
+    .top .read-more {
+        padding: 10px 50px;
+    }
+
+    .section-2 {
+        grid-template-rows: 100px 250px 200px 80px;
+    }
+
+}
+
+
+/* ==============================
+   RESPONSIVE : MOBILE
+============================== */
+
+@media (max-width: 768px) {
+
+    /* HEADER */
+
+    header {
+        padding: 15px;
+        flex-wrap: wrap;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    header .link {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    header a {
+        font-size: 13px;
+    }
+
+    header .search h3 {
+        font-size: 13px;
+    }
+
+
+    /* HERO */
+
+    .section-1 {
+        min-height: auto;
+
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+
+        grid-template-areas:
+            "header"
+            "hero-left"
+            "hero-right";
+    }
+
+    .hero-left {
+        min-height: 400px;
+        padding: 25px 20px;
+    }
+
+    .top h1 {
+        font-size: clamp(32px, 8vw, 45px);
+        line-height: 1;
+    }
+
+    .top p {
+        width: 100%;
+    }
+
+    .hero-right {
+        padding: 10px 20px 20px;
+    }
+
+    .hero-right .img {
+        min-height: 400px;
+    }
+
+    .bottom-icons {
+        margin-top: 30px;
+    }
+
+
+    /* SECTION 2 */
+
+    .section-2 {
+        min-height: auto;
+
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: 100px repeat(3, 180px) 80px;
+
+        grid-template-areas:
+            "heading heading"
+            "section-2-top-left section-2-top-left"
+            "section-2-top-center section-2-top-right"
+            "section-2-bottom-left section-2-bottom-right"
+            "section-2-bottom-center section-2-bottom-center"
+            "see-more see-more";
+    }
+
+
+    /* SECTION 3 */
+
+    .section-3 {
+        min-height: auto;
+
+        grid-template-columns: 1fr;
+        grid-template-rows: 250px 100px repeat(5, 140px);
+
+        grid-template-areas:
+            "section-3-top-left"
+            "section-3-heading"
+            "track1"
+            "track2"
+            "track3"
+            "track4"
+            "track5";
+    }
+
+    .section-3-top-left {
+        border-right: none;
+        border-bottom: 4px solid #6e0503;
+    }
+
+}
+
+
+/* ==============================
+   RESPONSIVE : SMALL MOBILE
+============================== */
+
+@media (max-width: 480px) {
+
+    main {
+        border-width: 2px;
+    }
+
+    header {
+        gap: 15px;
+    }
+
+    header .link {
+        gap: 12px;
+    }
+
+    header a {
+        font-size: 11px;
+    }
+
+    .hero-left {
+        padding: 20px 15px;
+    }
+
+    .top h1 {
+        font-size: 32px;
+    }
+
+    .top .read-more {
+        width: 100%;
+        padding: 12px 20px;
+        font-size: 16px;
+    }
+
+    .hero-right {
+        padding: 10px 15px 15px;
+    }
+
+    .hero-right .img {
+        min-height: 300px;
+    }
+
+    .section-2 {
+        grid-template-rows: 80px repeat(3, 140px) 70px;
+        gap: 6px;
+    }
+
+    .section-3 {
+        grid-template-rows: 200px 80px repeat(5, 110px);
+    }
+
 }
